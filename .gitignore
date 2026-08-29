@@ -1,0 +1,4 @@
+.env
+feri_memory.db
+__pycache__/
+*.pyc
