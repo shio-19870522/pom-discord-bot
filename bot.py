@@ -111,6 +111,12 @@ def init_db():
             updated_at TEXT NOT NULL,
             PRIMARY KEY (guild_id, user_id, memory_key)
         )''')
+        conn.execute('''CREATE TABLE IF NOT EXISTS guild_activity (
+            guild_id TEXT PRIMARY KEY,
+            last_message_at TEXT NOT NULL,
+            self_talk_date TEXT,
+            self_talk_count INTEGER NOT NULL DEFAULT 0
+        )''')
         conn.commit()
 
 def guild_key(message):
